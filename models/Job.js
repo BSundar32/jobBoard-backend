@@ -1,0 +1,20 @@
+const mongoose = require('mongoose');
+
+const jobSchema = new mongoose.Schema({
+  title: { type: String, required: true, trim: true },
+  company: { type: String, required: true },
+  location: { type: String, required: true },
+  type: { type: String, enum: ['Full-time', 'Part-time', 'Contract', 'Internship', 'Remote'], required: true },
+  category: { type: String, required: true },
+  description: { type: String, required: true },
+  requirements: [{ type: String }],
+  skills: [{ type: String }],
+  salaryMin: { type: Number },
+  salaryMax: { type: Number },
+  experience: { type: String, enum: ['Fresher', '1-2 years', '2-5 years', '5+ years'], default: 'Fresher' },
+  postedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  isActive: { type: Boolean, default: true },
+  applicantsCount: { type: Number, default: 0 },
+}, { timestamps: true });
+
+module.exports = mongoose.model('Job', jobSchema);
